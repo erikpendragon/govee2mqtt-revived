@@ -1653,6 +1653,10 @@ pub struct DeviceSettings {
     pub ic_sub_1: Option<u32>,
     #[serde(rename = "ic_sub_2")]
     pub ic_sub_2: Option<u32>,
+    /// Group count the app uses for segment control (follows the installed
+    /// length on the permanent outdoor lights).
+    #[serde(default)]
+    pub segment_count: Option<u32>,
     pub secret_code: Option<Redacted<String>>,
     #[serde(deserialize_with = "boolean_int", default)]
     pub boil_water_completed_noti_on_off: bool,
