@@ -202,8 +202,16 @@ Evidence, by model:
   teh-hippo/ha-govee-led-ble and are hypotheses. Rolling is left out: the
   Platform API accepts it and the light does nothing.
 
-The frames above were sent by a standalone script on the same network, not
-yet through this bridge's topic.
+Most of the evidence above comes from a standalone script on the same
+network. The topic itself was then tried on 2026-12-02, with a build of the
+code that added this dialect:
+
+- **H61E5:** Hopping with two colours and a background reacted to claps along
+  the whole strip.
+- **H8057:** Waves with three colours reacted to sound, and Shiny with two
+  colours looked and reacted differently, so the Shiny tail works on that lamp.
+- **H7025:** not tried through the bridge. It is covered by the byte-for-byte
+  tests only.
 
 ## Mapping a new SKU
 
