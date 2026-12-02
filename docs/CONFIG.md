@@ -213,6 +213,9 @@ lights, are only possible over AWS IoT and still use it.
 Govee reports too many or too few segments for some lights. You can give the
 right number.
 
+The H61E5 is already set to its 12 segments. Give `H61E5=15` to get the count
+Govee reports back.
+
 |ENV|App Config|Default|Purpose|
 |---|----------|-------|-------|
 |`GOVEE_SEGMENT_COUNTS=H612D=20,H7094=4`|`segment_counts`|*(Govee's count)*|Model or device ID and its number of segments, from 0 to 128, separated by commas|
