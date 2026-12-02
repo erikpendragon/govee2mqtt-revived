@@ -1,5 +1,13 @@
 # Changelog
 
+## Sixteenth pre-release
+
+- set-music-palette works on the H7025, H61E5 and H8057 (Paulo Silveira)
+- The H61E5 gets its 12 segments instead of the 15 Govee reports. Delete the
+  spare segment entities in Home Assistant
+
+Details: https://github.com/fleshinachair/govee2mqtt-revived/blob/main/RELEASE_NOTES.md
+
 ## Fifteenth pre-release
 
 - New setting segment_counts, such as H612D=20, for lights shown with the wrong

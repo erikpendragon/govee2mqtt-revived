@@ -15,7 +15,24 @@ mappings come from reading issue text and code, not from reproducing bugs.
 
 ---
 
-## Status: fifteenth pre-release
+## Status: sixteenth pre-release
+
+On 2026-12-02: Paulo Silveira's fragmented music dialect (fork #8) is merged,
+and the H61E5 has a built-in count of 12 segments. Tests pass; the segment
+count is not confirmed with this build.
+
+Open:
+
+* Fork #7 (erikpendragon, H706A/B/C local control and a cloud power fix) is a
+  draft. Reviewed by reading only; its CI run needs a maintainer's approval.
+* H60B0 section control (wez#441): Paulo confirmed the LAN frames on their lamp
+  and offered to test. Not started. See fork #5.
+* Offered to the user, not accepted: show a lamp the bridge has not found as
+  unavailable.
+
+---
+
+## Earlier status: fifteenth pre-release
 
 On 2026-11-28: commands, polling and the follow-up poll use the Platform API
 while AWS IoT is disconnected, and `segment_counts` (`GOVEE_SEGMENT_COUNTS`)

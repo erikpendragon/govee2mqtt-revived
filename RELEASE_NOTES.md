@@ -1,4 +1,4 @@
-# Govee to MQTT (Revived): fifteenth pre-release
+# Govee to MQTT (Revived): sixteenth pre-release
 
 Based on [wez/govee2mqtt](https://github.com/wez/govee2mqtt) `2026.03.25-ab9deb66`.
 
@@ -22,6 +22,21 @@ cannot recover by itself, and relies on being restarted.
 
 References such as `wez#739` are issues and pull requests in
 [wez/govee2mqtt](https://github.com/wez/govee2mqtt).
+
+## New since the fifteenth pre-release
+
+* **Music palettes on three more models:**
+  [`set-music-palette`](docs/MUSIC_MODE.md) now works on the H7025, H61E5 and
+  H8057, with a background colour for some styles, by
+  [Paulo Silveira](https://github.com/peas). Paulo tried it on an H61E5 and an
+  H8057; the H7025 has not been tried through the bridge, and some H61E5 and
+  H8057 styles are informed guesses. The topic is still off unless you turn it
+  on.
+* **H61E5 segments:** the strip now gets 12 segments, as in the Govee app,
+  instead of the 15 that Govee's API reports (wez#567). Segments 13 and up show
+  as unavailable once Home Assistant has restarted, and you can delete them. If
+  yours really has more, set `segment_counts` to `H61E5=15`. Two owners reported
+  the count of 12; this build has not been tried on the strip.
 
 ## New since the fourteenth pre-release
 

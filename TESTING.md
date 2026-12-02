@@ -66,6 +66,13 @@ New in the fourth pre-release:
 | Any device | Open the web page, choose **Report a problem** | Whether the report loads, shows nothing private, and the GitHub page opens filled in |
 | Tap-to-Run shortcuts | Run one | Whether it still works |
 
+New in the sixteenth pre-release:
+
+| You have | Try | Tell us |
+|---|---|---|
+| An H61E5 | Colour segment 1, then segment 12 | Whether each changes the matching segment in the Govee app |
+| An H7025, with [music palettes](docs/MUSIC_MODE.md) turned on | Send one palette per style | Which styles react to sound, and any that switch the light off or hang it |
+
 New in the fifteenth pre-release:
 
 | You have | Try | Tell us |
