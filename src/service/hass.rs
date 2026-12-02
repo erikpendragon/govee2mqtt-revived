@@ -796,7 +796,20 @@ fn music_palette_frames(
         );
     }
 
-    let encoded = match (dialect, style.shape) {
+    // The parameter bytes that follow the colours. `None` is a style whose
+    // colour travels in the activation frame instead.
+    let tail = match style.shape {
+        StyleShape::Palette(tail) => Some(tail.to_vec()),
+        StyleShape::Background { brightness, suffix } => {
+            let mut tail = background.unwrap_or(BACKGROUND_OFF).to_vec();
+            tail.push(brightness);
+            tail.extend_from_slice(suffix);
+            Some(tail)
+        }
+        StyleShape::Inline => None,
+    };
+
+    let encoded = match (dialect, tail) {
         (MusicDialect::Classic, _) => crate::ble::Base64HexBytes::encode_for_sku(
             "Generic:Light",
             &crate::ble::SetMusicPalette {
@@ -805,7 +818,7 @@ fn music_palette_frames(
                 sensitivity: command.sensitivity,
             },
         )?,
-        (MusicDialect::Fragmented { .. }, StyleShape::Inline) => {
+        (MusicDialect::Fragmented { .. }, None) => {
             if colors.len() > 1 {
                 log::warn!(
                     "{} {} takes one colour; the light keeps the first and drops the rest",
@@ -813,28 +826,21 @@ fn music_palette_frames(
                     style.name
                 );
             }
+            let color = *colors
+                .first()
+                .context("colors must list at least one colour")?;
             crate::ble::Base64HexBytes::encode_for_sku(
                 "Generic:Light",
                 &crate::ble::SetMusicInline {
                     profile: style.profile,
-                    color: colors[0],
+                    color,
                     calm: command.calm,
                     brightness: music_brightness(device),
                     sensitivity: command.sensitivity,
                 },
             )?
         }
-        (MusicDialect::Fragmented { tail_max }, shape) => {
-            let tail = match shape {
-                StyleShape::Palette(tail) => tail.to_vec(),
-                StyleShape::Background { brightness, suffix } => {
-                    let mut tail = background.unwrap_or(BACKGROUND_OFF).to_vec();
-                    tail.push(brightness);
-                    tail.extend_from_slice(suffix);
-                    tail
-                }
-                StyleShape::Inline => unreachable!("handled by the arm above"),
-            };
+        (MusicDialect::Fragmented { tail_max }, Some(tail)) => {
             crate::ble::Base64HexBytes::encode_for_sku(
                 "Generic:Light",
                 &crate::ble::SetMusicPaletteFragmented {
