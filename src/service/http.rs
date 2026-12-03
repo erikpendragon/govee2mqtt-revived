@@ -9,6 +9,7 @@
 // 1.94 to 1.98; the code it flags is unchanged and predates that.
 #![allow(clippy::result_large_err)]
 
+use crate::platform_api::DeviceType;
 use crate::service::coordinator::Coordinator;
 use crate::service::device::{Device, DeviceState};
 use crate::service::diagnostics;
@@ -72,16 +73,21 @@ async fn list_devices(State(state): State<StateHandle>) -> Result<Response, Resp
     let mut devices = state.devices().await;
     devices.sort_by_key(|d| (d.room_name().map(|name| name.to_string()), d.name()));
     let mqtt_connected = state.get_hass_client().await.is_some();
+    let api_configured = state.get_platform_client().await.is_some();
 
     #[derive(Serialize)]
     struct DeviceItem {
         pub sku: String,
         pub id: String,
         pub name: String,
+        pub device_type: DeviceType,
+        /// The Material Design icon Home Assistant is given for this model
+        pub icon: Option<String>,
         pub room: Option<String>,
         pub ip: Option<IpAddr>,
         pub state: Option<DeviceState>,
         pub mqtt_connected: bool,
+        pub api_configured: bool,
         pub api_available: bool,
         pub lan_active: bool,
         pub cloud_online: Option<bool>,
@@ -96,10 +102,13 @@ async fn list_devices(State(state): State<StateHandle>) -> Result<Response, Resp
             let ip = d.ip_addr();
             DeviceItem {
                 name: d.name(),
+                device_type: d.device_type(),
+                icon: d.resolve_quirk().map(|quirk| quirk.icon.into_owned()),
                 room: d.room_name().map(|r| r.to_string()),
                 ip,
                 state: device_state,
                 mqtt_connected,
+                api_configured,
                 api_available,
                 lan_active: ip.is_some(),
                 cloud_online,
