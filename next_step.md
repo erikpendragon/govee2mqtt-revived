@@ -15,20 +15,30 @@ mappings come from reading issue text and code, not from reproducing bugs.
 
 ---
 
-## Status: sixteenth pre-release
+## Status: seventeenth pre-release
 
-On 2026-12-02: Paulo Silveira's fragmented music dialect (fork #8) is merged,
-and the H61E5 has a built-in count of 12 segments. Tests pass; the segment
-count is not confirmed with this build.
+On 2026-12-03: the web page's device list has icons, a state line and status in
+words. Tests pass; checked in a browser with stand-in data only.
 
 Open:
 
 * Fork #7 (erikpendragon, H706A/B/C local control and a cloud power fix) is a
-  draft. Reviewed by reading only; its CI run needs a maintainer's approval.
+  draft awaiting its author. Reviewed by reading only; its CI run passed.
 * H60B0 section control (wez#441): Paulo confirmed the LAN frames on their lamp
   and offered to test. Not started. See fork #5.
+* Web page: a scene picker and brightness slider were suggested to the user. Not
+  started. A card layout and reading Home Assistant's names and areas were
+  turned down.
 * Offered to the user, not accepted: show a lamp the bridge has not found as
   unavailable.
+
+---
+
+## Earlier status: sixteenth pre-release
+
+On 2026-12-02: Paulo Silveira's fragmented music dialect (fork #8) is merged,
+and the H61E5 has a built-in count of 12 segments. Tests pass; the segment
+count is not confirmed with this build.
 
 ---
 

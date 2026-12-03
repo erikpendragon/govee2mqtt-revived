@@ -66,6 +66,13 @@ New in the fourth pre-release:
 | Any device | Open the web page, choose **Report a problem** | Whether the report loads, shows nothing private, and the GitHub page opens filled in |
 | Tap-to-Run shortcuts | Run one | Whether it still works |
 
+New in the seventeenth pre-release:
+
+| You have | Try | Tell us |
+|---|---|---|
+| The web page | Look at your devices, switch one from the page, then switch it in Home Assistant | Whether the icons, status and switches are right |
+| A sensor, plug, kettle or humidifier | Find it on the web page | Whether a control you used is missing |
+
 New in the sixteenth pre-release:
 
 | You have | Try | Tell us |

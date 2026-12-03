@@ -1,4 +1,4 @@
-# Govee to MQTT (Revived): sixteenth pre-release
+# Govee to MQTT (Revived): seventeenth pre-release
 
 Based on [wez/govee2mqtt](https://github.com/wez/govee2mqtt) `2026.03.25-ab9deb66`.
 
@@ -22,6 +22,21 @@ cannot recover by itself, and relies on being restarted.
 
 References such as `wez#739` are issues and pull requests in
 [wez/govee2mqtt](https://github.com/wez/govee2mqtt).
+
+## New since the sixteenth pre-release
+
+* **Easier web page:** the device list now has an icon beside each name, tinted
+  with the light's color while it is on, and a line saying on or off, the
+  brightness and the active effect when the bridge knows it. The row of status
+  badges is now words, such as "Local network" or "Offline in Govee cloud", and
+  the Govee API key is only mentioned if you have set one. Sensors have no power
+  switch, and sensors, sockets and kettles have no color picker. The
+  "Unassigned" heading is gone when there are no rooms.
+* **Switches on that page** now keep following the device's state after you
+  have clicked them. This was found by reading the code.
+
+The page was checked in a browser with stand-in data, not yet on an
+installation. Icons in Home Assistant do not change.
 
 ## New since the fifteenth pre-release
 

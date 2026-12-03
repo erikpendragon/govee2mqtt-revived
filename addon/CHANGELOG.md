@@ -1,5 +1,13 @@
 # Changelog
 
+## Seventeenth pre-release
+
+- The web page shows an icon, on or off, brightness and effect for each device
+- Status badges on that page are now plain words
+- Its power switches keep following the device after being clicked
+
+Details: https://github.com/fleshinachair/govee2mqtt-revived/blob/main/RELEASE_NOTES.md
+
 ## Sixteenth pre-release
 
 - set-music-palette works on the H7025, H61E5 and H8057 (Paulo Silveira)
