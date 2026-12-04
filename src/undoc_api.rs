@@ -1289,7 +1289,6 @@ fn sendable_one_clicks(components: Vec<OneClickComponent>) -> Vec<ParsedOneClick
     result
 }
 
-/// One malformed group of shortcuts must not hide all the others
 /// Reads `segmentCount` without ever failing: a sensible group count
 /// (1-255, as a number or a numeric string) or `None`.
 fn lenient_segment_count<'de, D>(deserializer: D) -> Result<Option<u32>, D::Error>
@@ -1305,6 +1304,7 @@ where
     Ok(count.filter(|&c| (1..=255).contains(&c)).map(|c| c as u32))
 }
 
+/// One malformed group of shortcuts must not hide all the others
 fn deserialize_one_click_components<'de, D>(
     deserializer: D,
 ) -> Result<Vec<OneClickComponent>, D::Error>
