@@ -1013,7 +1013,12 @@ impl State {
             "{device} has no known local group protocol"
         );
         log::info!("Using LAN API to set {device} groups {groups:?} to {kelvin}K white");
-        lan_dev.send_groups_white(groups, kelvin).await
+        lan_dev.send_groups_white(groups, kelvin).await?;
+        // Like a per-segment colour, group white ends any scene.
+        self.device_mut(&device.sku, &device.id)
+            .await
+            .set_active_scene(None);
+        Ok(())
     }
 
     /// A per-light picture (H706 family), over LAN.

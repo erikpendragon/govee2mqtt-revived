@@ -888,13 +888,6 @@ fn parse_one_based_ranges(spec: &str, limit: u32) -> anyhow::Result<Vec<u32>> {
     Ok(out)
 }
 
-fn parse_rgb_hex(text: &str) -> anyhow::Result<[u8; 3]> {
-    let hex = text.trim().trim_start_matches('#');
-    anyhow::ensure!(hex.len() == 6, "colour {text:?} is not RRGGBB");
-    let value = u32::from_str_radix(hex, 16).with_context(|| format!("colour {text:?}"))?;
-    Ok([(value >> 16) as u8, (value >> 8) as u8, value as u8])
-}
-
 #[derive(serde::Deserialize, Debug)]
 struct SetPixelsCommand {
     /// `"1-3:ff0000,5:#00ff00"`: 1-based light numbers, like the Govee app
@@ -925,13 +918,13 @@ fn build_pixel_picture(
             .into_iter()
             .map(|i| i as u16)
             .collect();
-        colors.push((parse_rgb_hex(color)?, lights));
+        colors.push((crate::music::parse_hex_color(color.trim())?, lights));
     }
     Ok(crate::ble::PixelPicture {
         light_count,
         colors,
         background: match &command.background {
-            Some(text) => parse_rgb_hex(text)?,
+            Some(text) => crate::music::parse_hex_color(text.trim())?,
             None => [0, 0, 0],
         },
         speed: command.speed.unwrap_or(0),

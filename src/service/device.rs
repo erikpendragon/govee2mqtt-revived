@@ -1166,16 +1166,19 @@ impl Device {
         // The permanent outdoor lights size their groups by installed length.
         // The account knows the real count; the Platform API range does not
         // (it reports 15 or 24 on a 90-light H706B that has 18 groups).
-        if self.local_segment_protocol() == Some(LocalSegmentProtocol::GroupMaskPtReal) {
+        // Only the account's count wins here, and only when the strip is
+        // controlled over LAN: the Platform API cannot address more groups
+        // than its own range. Without an account count the normal order
+        // below applies, and `segment_counts` can correct any strip.
+        if self.lan_device.is_some()
+            && self.local_segment_protocol() == Some(LocalSegmentProtocol::GroupMaskPtReal)
+        {
             if let Some(count) = self
                 .undoc_device_info
                 .as_ref()
                 .and_then(|info| info.entry.device_ext.device_settings.segment_count)
                 .filter(|&count| count > 0 && count <= crate::ble::GROUP_MASK_MAX_GROUPS)
             {
-                return Some(0..count);
-            }
-            if let Some(count) = self.resolve_quirk().and_then(|q| q.default_segment_count) {
                 return Some(0..count);
             }
         }
@@ -1849,6 +1852,90 @@ mod test {
         // A strip with no segment support gains none
         let bare = Device::new("H61E5", "AA:BB:CC:DD:EE:FF:42:2A");
         assert_eq!(bare.known_segments(), None);
+    }
+
+    #[test]
+    fn permanent_lights_take_the_account_group_count_only_over_lan() {
+        let platform = || -> HttpDeviceInfo {
+            serde_json::from_value(serde_json::json!({
+                "sku": "H706B",
+                "device": "AA:BB:CC:DD:EE:FF:70:6B",
+                "deviceName": "Strip",
+                "type": "devices.types.light",
+                "capabilities": [{
+                    "type": "devices.capabilities.segment_color_setting",
+                    "instance": "segmentedColorRgb",
+                    "parameters": {
+                        "dataType": "STRUCT",
+                        "fields": [{
+                            "fieldName": "segment",
+                            "dataType": "Array",
+                            "elementType": "INTEGER",
+                            "size": {"min": 1, "max": 15},
+                            "elementRange": {"min": 0, "max": 14},
+                            "required": true
+                        }]
+                    }
+                }]
+            }))
+            .unwrap()
+        };
+        let account = |settings: &str| -> crate::undoc_api::DeviceEntry {
+            serde_json::from_value(serde_json::json!({
+                "attributesId": 0,
+                "device": "AA:BB:CC:DD:EE:FF:70:6B",
+                "deviceExt": {
+                    "deviceSettings": settings,
+                    "extResources": "{}",
+                    "lastDeviceData": "{}"
+                },
+                "deviceName": "Strip",
+                "goodsType": 0,
+                "groupId": 0,
+                "sku": "H706B",
+                "spec": "",
+                "supportScene": 0,
+                "versionHard": "",
+                "versionSoft": ""
+            }))
+            .unwrap()
+        };
+        let lan = || LanDevice {
+            ip: "192.0.2.10".parse().unwrap(),
+            device: "AA:BB:CC:DD:EE:FF:70:6B".to_string(),
+            sku: "H706B".to_string(),
+            ble_version_hard: String::new(),
+            ble_version_soft: String::new(),
+            wifi_version_hard: String::new(),
+            wifi_version_soft: String::new(),
+        };
+
+        // Cloud only: the Platform API range, even when the account knows more
+        let mut cloud = Device::new("H706B", "AA:BB:CC:DD:EE:FF:70:6B");
+        cloud.http_device_info = Some(platform());
+        cloud.set_undoc_device_info(account(r#"{"segmentCount": 20}"#), None);
+        assert_eq!(cloud.reported_segments(), Some(0..15));
+
+        // LAN with the account count: the account wins
+        let mut local = Device::new("H706B", "AA:BB:CC:DD:EE:FF:70:6B");
+        local.http_device_info = Some(platform());
+        local.set_undoc_device_info(account(r#"{"segmentCount": 20}"#), None);
+        local.set_lan_device(lan());
+        assert_eq!(local.reported_segments(), Some(0..20));
+
+        // LAN with no account count: no fixed count, the Platform API range stays
+        let mut no_count = Device::new("H706B", "AA:BB:CC:DD:EE:FF:70:6B");
+        no_count.http_device_info = Some(platform());
+        no_count.set_undoc_device_info(account("{}"), None);
+        no_count.set_lan_device(lan());
+        assert_eq!(no_count.reported_segments(), Some(0..15));
+
+        // An odd account value is ignored, not fatal
+        let mut odd = Device::new("H706B", "AA:BB:CC:DD:EE:FF:70:6B");
+        odd.http_device_info = Some(platform());
+        odd.set_undoc_device_info(account(r#"{"segmentCount": -1}"#), None);
+        odd.set_lan_device(lan());
+        assert_eq!(odd.reported_segments(), Some(0..15));
     }
 
     #[test]
